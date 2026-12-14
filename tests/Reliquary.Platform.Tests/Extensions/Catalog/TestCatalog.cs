@@ -26,7 +26,11 @@ internal sealed class TestCatalog : IDisposable
 
     public long Serial { get; set; } = 1;
 
-    public DateTimeOffset Expires { get; set; } = new(2026, 12, 1, 0, 0, 0, TimeSpan.Zero);
+    /// <summary>
+    /// Gets or sets the expiry date of the index.
+    /// The default is far in the future, because some tests use the real clock.
+    /// </summary>
+    public DateTimeOffset Expires { get; set; } = new(2126, 12, 1, 0, 0, 0, TimeSpan.Zero);
 
     /// <summary>Gets the plugin versions: the ID, the version and the files.</summary>
     public List<(string Id, string Version, Dictionary<string, byte[]> Files)> Versions { get; } = [];

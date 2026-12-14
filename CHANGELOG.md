@@ -9,6 +9,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 - The scheduled end-to-end test loads the plugin template in a real sandboxed frame.
 
+### Security
+
+- The build uses `Microsoft.Bcl.Cryptography` 11.0.1. This version does not have the vulnerability GHSA-jhxf-6qff-p2jg.
+
 ## [0.5.0] - 2026-11-19
 
 ### Added
