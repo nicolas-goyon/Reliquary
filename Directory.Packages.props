@@ -2,6 +2,8 @@
   <!-- Central package versions. Projects reference packages without a version. -->
   <PropertyGroup>
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <!-- A version in the "Transitive" group replaces the version that a package asks for. -->
+    <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
   </PropertyGroup>
 
   <ItemGroup Label="Runtime">
@@ -24,6 +26,15 @@
     <PackageVersion Include="OpenTelemetry.Instrumentation.Runtime" Version="1.21.0" />
     <PackageVersion Include="StackExchange.Redis" Version="3.4.35" />
     <PackageVersion Include="System.CommandLine" Version="3.0.0" />
+  </ItemGroup>
+
+  <!--
+    Versions of packages that no project references directly.
+    Add a version here only for a security advisory. Remove it when the parent package asks for a safe version.
+  -->
+  <ItemGroup Label="Transitive">
+    <!-- GHSA-jhxf-6qff-p2jg. Microsoft.IdentityModel.Tokens 8.25.0 and earlier versions ask for 10.0.2. -->
+    <PackageVersion Include="Microsoft.Bcl.Cryptography" Version="11.0.1" />
   </ItemGroup>
 
   <ItemGroup Label="Tests">
